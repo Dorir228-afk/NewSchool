@@ -1,7 +1,6 @@
 using System.Data;
 using System.Data.SqlClient;
 using System.Windows.Forms;
-using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace NewSchool
 {
@@ -11,28 +10,35 @@ namespace NewSchool
         {
             InitializeComponent();
         }
-        private void Form1_Load(object sender, EventArgs e)
+        Dataclass _clsdata = new Dataclass();
+        private void frmstudents_Load(object sender, EventArgs e)
         {
-            var _con = new SqlConnection("TrustServerCertificate=True;" +
-                "Integrated Security=SSPI;" +
-                "Persist Security Info=False;" +
-                "Initial Catalog=Danil42School;" +
-                "Data Source=klabsqlw19s1,49172");
-            var _adapter = new SqlDataAdapter("SELECT * FROM Students", _con);
-            var _dt = new DataTable();
-            _con.Open();
-            _adapter.Fill(_dt);
-            dataGridView1.DataSource = _dt;
+            GetData("");
         }
 
-        private void saveFileDialog1_FileOk(object sender, System.ComponentModel.CancelEventArgs e)
+        private void btnSave_Click(object sender, EventArgs e)
         {
-            saveFileDialog1.ShowDialog(this);
+            _clsdata.SaveAll();
         }
 
-        private void openFileDialog1_FileOk(object sender, System.ComponentModel.CancelEventArgs e)
+        private void btnRefresh_Click(object sender, EventArgs e)
         {
-            openFileDialog1.ShowDialog(this);
+            GetData("");
+        }
+
+        private void BtnFind_Click(object sender, EventArgs e)
+        { 
+            GetData(" where name like '% + txtFind.Text + %'");
+        }
+
+        void GetData(string Condetion)
+        {
+            dgvStudents.DataSource = _clsdata.GetData("select * from students" + Condetion);
+        }
+
+        private void label7_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

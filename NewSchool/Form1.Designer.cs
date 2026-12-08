@@ -52,10 +52,14 @@
             label6 = new Label();
             saveFileDialog1 = new SaveFileDialog();
             openFileDialog1 = new OpenFileDialog();
-            dataGridView1 = new DataGridView();
+            dgvStudents = new DataGridView();
+            btnRefresh_Click = new Button();
+            BtnFind_Click = new Button();
+            textBox8 = new TextBox();
+            label7 = new Label();
             panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)dgvStudents).BeginInit();
             SuspendLayout();
             // 
             // textBox6
@@ -232,7 +236,7 @@
             panel1.Controls.Add(button2);
             panel1.Controls.Add(button4);
             panel1.Controls.Add(button3);
-            panel1.Location = new Point(12, 201);
+            panel1.Location = new Point(12, 272);
             panel1.Name = "panel1";
             panel1.Size = new Size(356, 136);
             panel1.TabIndex = 28;
@@ -254,29 +258,63 @@
             label6.TabIndex = 30;
             label6.Text = "Photo";
             // 
-            // saveFileDialog1
-            // 
-            saveFileDialog1.FileOk += saveFileDialog1_FileOk;
-            // 
             // openFileDialog1
             // 
             openFileDialog1.FileName = "openFileDialog1";
-            openFileDialog1.FileOk += openFileDialog1_FileOk;
             // 
-            // dataGridView1
+            // dgvStudents
             // 
-            dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView1.Location = new Point(386, 21);
-            dataGridView1.Name = "dataGridView1";
-            dataGridView1.Size = new Size(240, 313);
-            dataGridView1.TabIndex = 31;
+            dgvStudents.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvStudents.Location = new Point(397, 111);
+            dgvStudents.Name = "dgvStudents";
+            dgvStudents.Size = new Size(409, 333);
+            dgvStudents.TabIndex = 31;
+            // 
+            // btnRefresh_Click
+            // 
+            btnRefresh_Click.Location = new Point(746, 55);
+            btnRefresh_Click.Name = "btnRefresh_Click";
+            btnRefresh_Click.Size = new Size(60, 33);
+            btnRefresh_Click.TabIndex = 32;
+            btnRefresh_Click.Text = "Refresh Data";
+            btnRefresh_Click.UseVisualStyleBackColor = true;
+            // 
+            // BtnFind_Click
+            // 
+            BtnFind_Click.Location = new Point(663, 55);
+            BtnFind_Click.Name = "BtnFind_Click";
+            BtnFind_Click.Size = new Size(64, 33);
+            BtnFind_Click.TabIndex = 33;
+            BtnFind_Click.Text = "Find";
+            BtnFind_Click.UseVisualStyleBackColor = true;
+            // 
+            // textBox8
+            // 
+            textBox8.Location = new Point(425, 65);
+            textBox8.Name = "textBox8";
+            textBox8.Size = new Size(232, 23);
+            textBox8.TabIndex = 34;
+            // 
+            // label7
+            // 
+            label7.AutoSize = true;
+            label7.Location = new Point(374, 68);
+            label7.Name = "label7";
+            label7.Size = new Size(42, 15);
+            label7.TabIndex = 35;
+            label7.Text = "Search";
+            label7.Click += label7_Click;
             // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(638, 339);
-            Controls.Add(dataGridView1);
+            ClientSize = new Size(818, 458);
+            Controls.Add(label7);
+            Controls.Add(textBox8);
+            Controls.Add(BtnFind_Click);
+            Controls.Add(btnRefresh_Click);
+            Controls.Add(dgvStudents);
             Controls.Add(label6);
             Controls.Add(pictureBox1);
             Controls.Add(panel1);
@@ -293,11 +331,11 @@
             Controls.Add(textBox6);
             Name = "Form1";
             Text = "Form1";
-            Load += Form1_Load;
+            Load += frmstudents_Load;
             panel1.ResumeLayout(false);
             panel1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dgvStudents).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -332,6 +370,11 @@
         private Label label6;
         private SaveFileDialog saveFileDialog1;
         private OpenFileDialog openFileDialog1;
-        private DataGridView dataGridView1;
+        private Button btnFind_Click;
+        private DataGridView dgvStudents;
+        private Button btnRefresh_Click;
+        private Button BtnFind_Click;
+        private TextBox textBox8;
+        private Label label7;
     }
 }
